@@ -859,7 +859,20 @@ bool BaseGameApp::InitializeResources(GameOptions& gameOptions)
 
     std::string rezArchivePath = gameOptions.assetsFolder + gameOptions.rezArchive;
 
-    IResourceFile* rezArchive = new ResourceRezArchive(rezArchivePath);
+    // The original assets normally come from the monolithic CLAW.REZ archive.
+    // Also accept a .zip with the same internal layout (e.g. repacked from a
+    // loose asset tree), so the game can run without the original .REZ container.
+    IResourceFile* rezArchive;
+    std::string rezArchiveExt = rezArchivePath.substr(rezArchivePath.find_last_of('.') + 1);
+    std::transform(rezArchiveExt.begin(), rezArchiveExt.end(), rezArchiveExt.begin(), (int(*)(int)) std::tolower);
+    if (rezArchiveExt == "zip")
+    {
+        rezArchive = new ResourceZipArchive(rezArchivePath);
+    }
+    else
+    {
+        rezArchive = new ResourceRezArchive(rezArchivePath);
+    }
     std::shared_ptr<ResourceCache> m_pResourceCache { new ResourceCache(gameOptions.resourceCacheSize, rezArchive, ORIGINAL_RESOURCE) };
     if (!m_pResourceCache->Init())
     {

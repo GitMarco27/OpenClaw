@@ -203,6 +203,9 @@ std::vector<std::string> ResourceZipArchive::GetAllFilesInDirectory(const char* 
     {
         dirPath += "/";
     }
+    // The directory map is keyed in lowercase (see ZipFile::Init), while asset
+    // paths coming from the game data are uppercase - lowercase the lookup key.
+    std::transform(dirPath.begin(), dirPath.end(), dirPath.begin(), (int(*)(int)) std::tolower);
     auto findIt = m_pZipFile->m_DirToFileListMap.find(dirPath);
     if (findIt != m_pZipFile->m_DirToFileListMap.end())
     {
