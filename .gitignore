@@ -36,3 +36,6 @@ Build_Release/vim.exe.stackdump
 *.iobj
 *.ipdb
 *.exp
+
+# Local Claude Code working notes (not shared)
+.claude.md
