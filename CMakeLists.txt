@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.2)
+cmake_minimum_required(VERSION 3.10)
 
 # Build options
 option(Android "Android" OFF)
@@ -8,6 +8,21 @@ option(Extern_Config "Do not embed config file" ON)
 set(EMSCRIPTEN_PATH "CHANGE ME PLEASE!!!/emsdk")
 
 project(OpenClaw)
+
+# --- macOS: Homebrew installs to /opt/homebrew (Apple Silicon) or /usr/local
+# --- (Intel); neither is on Apple clang's default header/library search path
+# --- on arm64. SDL2 headers are pulled in as <SDL2/...> and the SDL libs are
+# --- linked by bare name, so point the compiler/linker at Homebrew's prefix.
+if(APPLE)
+    execute_process(COMMAND brew --prefix
+                    OUTPUT_VARIABLE BREW_PREFIX
+                    OUTPUT_STRIP_TRAILING_WHITESPACE
+                    ERROR_QUIET)
+    if(BREW_PREFIX)
+        include_directories(SYSTEM ${BREW_PREFIX}/include)
+        link_directories(${BREW_PREFIX}/lib)
+    endif()
+endif()
 
 #if(NOT CMAKE_BUILD_TYPE)
 #  set(CMAKE_BUILD_TYPE Release)

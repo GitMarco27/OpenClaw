@@ -1,5 +1,7 @@
 Box2D/Box2D/Box2D.dir/Release
 Build_Release/captainclaw
+Build_Release/openclaw
+Build_Release/OpenClaw
 Build_Release/CaptainClaw_obj
 Build_Release/*_obj
 Build_Release/libwap_obj

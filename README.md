@@ -68,6 +68,28 @@ Zip all content inside `Build_Release/ASSETS` directory to `ASSETS.ZIP` file.
   - For hearing background music play, you need to install **timidity (or timidity++)** and **freepats**. Some linux distributions come with it by default, some do not (fedora, archlinux)
   - Does not work with SDL 2.0.6 - if you have the latest one from repository, you should be fine
   
+### macOS
+  **Prerequisites (Homebrew):**
+  ```shell script
+  brew install cmake sdl2 sdl2_image sdl2_mixer sdl2_ttf sdl2_gfx
+  ```
+
+  **Compilation:**
+  - `git clone https://github.com/pjasicek/OpenClaw.git`
+  - `CLAW.REZ` is required from the original game in the `Build_Release` folder
+  - ```shell script
+    mkdir build && cd build
+    cmake ..
+    make -j$(sysctl -n hw.ncpu)
+    ```
+  - Builds natively on both Apple Silicon (arm64) and Intel Macs. Homebrew's prefix
+    (`/opt/homebrew` on Apple Silicon, `/usr/local` on Intel) is detected automatically
+    via `brew --prefix`, so no manual include/library paths are needed.
+
+  **Remarks:**
+  - MIDI background music is not wired up on macOS yet (the `MidiProc` helper is
+    Windows-only), so music may be silent. Sound effects work.
+
 ### Android
   
   - Compilation / Deployment steps will be updated in near future, game itself is successfully running on Android
